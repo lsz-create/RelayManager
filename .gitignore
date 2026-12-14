@@ -1,0 +1,40 @@
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Build artifacts
+build/
+dist/
+dist-*/
+*.spec.bak
+
+# Runtime data / logs (never commit)
+.sandbox-appdata/
+*.log
+config.json
+
+# Large binaries belong to GitHub Releases, not the repository
+*.exe
+*.zip
+*.msi
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Local secrets (extra safety net)
+*.pem
+*.key
+id_ed25519*
+id_rsa*
+.env
+.env.*

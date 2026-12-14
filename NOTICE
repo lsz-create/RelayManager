@@ -1,0 +1,47 @@
+Relay Manager — Third-party notices / 第三方组件声明
+=====================================================
+
+This project is licensed under the MIT License. It depends on the following
+third-party components, which retain their own licenses. The binary build
+dynamically links Qt libraries; relevant obligations are summarized below.
+
+本项目采用 MIT 许可证。以下第三方组件保留各自许可；二进制版本以动态链接方式
+使用 Qt 库，分发时须遵守相应义务。
+
+| Component | Version | License | Notes |
+| --- | --- | --- | --- |
+| PySide6 (Essentials/Addons/Pdf/WebEngine) | 6.12.1 | LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only | Used under LGPLv3. Qt source and rebuild instructions must be made available to recipients. |
+| shiboken6 | 6.12.1 | LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only | Python binding generator runtime, LGPLv3 option. |
+| PyInstaller | 6.22.3 | GPLv2-or-later with special exception | The exception permits using PyInstaller to bundle applications under other licenses. |
+| pyinstaller-hooks-contrib | 2026.10 | GPL-2.0-or-later (standard hooks); Apache-2.0 (runtime hooks) | Build-time only; see its bundled LICENSE. |
+| packaging | 26.4 | Apache-2.0 OR BSD-2-Clause | Build-time only. |
+| altgraph | 0.17.5 | MIT | Build-time only. |
+| pefile | 2024.8.26 | MIT | Build-time only. |
+| pywin32-ctypes | 0.2.3 | BSD-3-Clause | Build-time only. |
+| Pillow | 13.0.0 | MIT-CMU | Used only by the icon/screenshot helper scripts. |
+| setuptools | 84.2.1 | MIT | Build environment. |
+
+For LGPLv3 compliance when redistributing the prebuilt executable:
+- Qt is linked dynamically through PySide6 DLLs shipped alongside the executable.
+- Recipients must be able to obtain the corresponding Qt source and relink
+  against a modified Qt, per LGPLv3 sections 4-6.
+- Qt / PySide6 official sources: https://code.qt.io/ and https://wiki.qt.io/Qt_for_Python
+
+预编译版本分发时的 LGPLv3 合规要点：
+- Qt 通过随附的 PySide6 DLL 动态链接，未做静态链接或私有修改。
+- 需按 LGPLv3 第 4-6 条向接收方提供对应 Qt 源码及重新链接的方式。
+- 上游源码地址：https://code.qt.io/ 与 https://wiki.qt.io/Qt_for_Python
+
+PySide6_WebEngine bundles Chromium (BSD-style / LGPLv2.1 components) and
+PySide6_Pdf bundles PDFium (BSD-3-Clause). Their upstream notices ship with
+the PySide6 wheels and apply when those DLLs are redistributed. The app itself
+imports only QtCore / QtGui / QtWidgets / QtNetwork.
+注意：PySide6_WebEngine 内含 Chromium，PySide6_Pdf 内含 PDFium，其上游声明随
+PySide6 wheel 分发，重新分发相应 DLL 时同样适用。本应用自身仅导入
+QtCore / QtGui / QtWidgets / QtNetwork。
+
+Tailscale is a trademark of Tailscale Inc. This project is an independent
+client and is not affiliated with or endorsed by Tailscale Inc.
+
+Tailscale 是 Tailscale Inc. 的商标。本项目为独立客户端，与 Tailscale Inc.
+无隶属或背书关系。

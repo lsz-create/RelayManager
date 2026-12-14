@@ -1,0 +1,10 @@
+# Build / test / documentation helpers / 构建、测试与文档辅助依赖
+-r requirements.txt
+
+PyInstaller==6.22.3
+pyinstaller-hooks-contrib==2026.10
+packaging==26.4
+altgraph==0.17.5
+pefile==2024.8.26
+pywin32-ctypes==0.2.3
+Pillow==13.0.0

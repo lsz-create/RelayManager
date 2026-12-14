@@ -1,0 +1,59 @@
+name: 缺陷报告 / Bug report
+description: 报告可复现的问题 / Report a reproducible problem
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请勿在报告中粘贴真实服务器地址、用户名、私钥内容、API Key 或任何生产环境信息。
+        Do not include real server addresses, usernames, private keys, API keys, or production data.
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / Version
+      placeholder: "V1.2.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Windows 版本 / Windows version
+      options:
+        - Windows 11
+        - Windows 10 1903+
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 问题描述 / What happened
+      description: 期望行为与实际行为 / Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      placeholder: |
+        1. 启动 --mock
+        2. 打开设置
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志 / Relevant logs
+      description: 请粘贴前先脱敏 / Redact before pasting
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认 / Confirmations
+      options:
+        - label: 已确认 `--mock` 模式下是否可复现
+          required: false
+        - label: 已移除所有敏感信息
+          required: true
