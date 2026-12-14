@@ -1,14 +1,16 @@
 # relayctl interface contract / relayctl 接口约定
 
 Relay Manager talks to the Linux host over SSH and runs a small set of
-`relayctl` commands. `relayctl` is **not part of this repository** — it is a
-server-side helper expected to exist on the host. This document describes the
-exact contract the client relies on, so a compatible implementation can be
-written or adapted.
+`relayctl` commands. A ready-to-deploy reference implementation is provided in
+[`server/relayctl.sh`](../server/relayctl.sh), with setup steps in
+[`server/README.md`](../server/README.md). This document describes the exact
+contract the client relies on, so a compatible implementation can be written or
+adapted if you do not use the reference helper.
 
-Relay Manager 通过 SSH 在 Linux 服务器上调用 `relayctl`。该工具**不在本仓库内**，
-而是服务器上需自行提供的辅助命令。本文记录客户端依赖的确切接口约定，便于
-实现或适配兼容版本。
+Relay Manager 通过 SSH 在 Linux 服务器上调用 `relayctl`。本仓库在
+[`server/relayctl.sh`](../server/relayctl.sh) 提供了可直接部署的参考实现，
+部署步骤见 [`server/README.md`](../server/README.md)。本文记录客户端依赖的
+确切接口约定，便于在不使用参考实现时自行实现或适配兼容版本。
 
 ## Commands / 命令
 
